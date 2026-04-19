@@ -1,0 +1,522 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+--gold:#C9A84C;--gold-light:#E8C87A;--gold-dark:#8B6914;
+--navy:#0A1628;--navy-mid:#112240;--navy-light:#1A3358;
+--cream:#F5F0E8;--cream-muted:#E8E0CC;
+--green:#1FAD6F;--red:#D94040;--teal:#1AA6B0;--amber:#E8A020;
+--text-bright:#FAFAF8;--text-muted:#A8A090;
+}
+body{background:var(--navy);font-family:'DM Sans',sans-serif;color:var(--text-bright);overflow-x:hidden}
+.page{max-width:900px;margin:0 auto;padding:0 0 60px}
+
+/* HERO */
+.hero{background:linear-gradient(160deg,#0A1628 0%,#112240 60%,#0d1e38 100%);padding:60px 40px 50px;text-align:center;border-bottom:1px solid rgba(201,168,76,0.3);position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-80px;left:50%;transform:translateX(-50%);width:500px;height:300px;background:radial-gradient(ellipse,rgba(201,168,76,0.08) 0%,transparent 70%);pointer-events:none}
+.hero-eyebrow{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:4px;color:var(--gold);text-transform:uppercase;margin-bottom:20px;opacity:0.9}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(36px,7vw,72px);font-weight:900;line-height:1;color:var(--text-bright);margin-bottom:8px}
+.hero-title span{color:var(--gold)}
+.hero-sub{font-size:13px;letter-spacing:6px;color:var(--text-muted);text-transform:uppercase;margin-bottom:32px;font-weight:300}
+.hero-badges{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:40px}
+.badge{background:rgba(201,168,76,0.1);border:0.5px solid rgba(201,168,76,0.35);border-radius:20px;padding:6px 16px;font-size:11px;color:var(--gold-light);font-family:'Space Mono',monospace;letter-spacing:1px}
+.hero-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(201,168,76,0.15);border:0.5px solid rgba(201,168,76,0.2);border-radius:12px;overflow:hidden}
+.hero-stat{background:rgba(10,22,40,0.9);padding:20px 16px;text-align:center}
+.hero-stat .val{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--gold);display:block}
+.hero-stat .lbl{font-size:10px;color:var(--text-muted);letter-spacing:2px;text-transform:uppercase;margin-top:4px;display:block}
+
+/* SECTIONS */
+.section{padding:48px 40px 0}
+.section-label{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:4px;color:var(--gold);text-transform:uppercase;margin-bottom:8px;opacity:0.8}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(22px,4vw,34px);font-weight:700;color:var(--text-bright);margin-bottom:28px;line-height:1.2}
+.section-title em{color:var(--gold);font-style:normal}
+
+/* DIVIDER */
+.divider{height:1px;background:linear-gradient(90deg,transparent,rgba(201,168,76,0.3),transparent);margin:48px 40px 0}
+
+/* PHILOSOPHY GRID */
+.phil-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.phil-card{background:var(--navy-mid);border:0.5px solid rgba(201,168,76,0.15);border-radius:12px;padding:24px;position:relative;overflow:hidden}
+.phil-card::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold-dark),var(--gold),var(--gold-dark))}
+.phil-icon{font-size:28px;margin-bottom:12px}
+.phil-title{font-size:14px;font-weight:600;color:var(--gold-light);margin-bottom:8px;letter-spacing:0.5px}
+.phil-body{font-size:13px;color:var(--text-muted);line-height:1.7}
+.phil-body strong{color:var(--text-bright);font-weight:500}
+
+/* IPDA LOOKBACK */
+.ipda-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:4px}
+.ipda-card{border-radius:12px;padding:24px;text-align:center;position:relative}
+.ipda-card.d20{background:linear-gradient(135deg,rgba(31,173,111,0.12),rgba(31,173,111,0.05));border:0.5px solid rgba(31,173,111,0.35)}
+.ipda-card.d40{background:linear-gradient(135deg,rgba(232,160,32,0.12),rgba(232,160,32,0.05));border:0.5px solid rgba(232,160,32,0.35)}
+.ipda-card.d60{background:linear-gradient(135deg,rgba(201,168,76,0.12),rgba(201,168,76,0.05));border:0.5px solid rgba(201,168,76,0.35)}
+.ipda-days{font-family:'Playfair Display',serif;font-size:48px;font-weight:900;line-height:1}
+.d20 .ipda-days{color:var(--green)}
+.d40 .ipda-days{color:var(--amber)}
+.d60 .ipda-days{color:var(--gold)}
+.ipda-unit{font-size:12px;text-transform:uppercase;letter-spacing:3px;margin-bottom:12px;opacity:0.7}
+.ipda-name{font-size:13px;font-weight:600;color:var(--text-bright);margin-bottom:6px}
+.ipda-desc{font-size:11px;color:var(--text-muted);line-height:1.6}
+
+/* COT TABLE */
+.cot-block{background:var(--navy-mid);border:0.5px solid rgba(201,168,76,0.2);border-radius:12px;overflow:hidden}
+.cot-header{display:grid;grid-template-columns:1fr 1fr 1fr;background:rgba(201,168,76,0.1);padding:12px 20px}
+.cot-header span{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-family:'Space Mono',monospace}
+.cot-row{display:grid;grid-template-columns:1fr 1fr 1fr;padding:16px 20px;border-top:0.5px solid rgba(255,255,255,0.05);align-items:center}
+.cot-row:hover{background:rgba(201,168,76,0.04)}
+.cot-row .pos{font-size:13px;color:var(--text-muted)}
+.cot-row .bias{display:flex;align-items:center;gap:8px}
+.bias-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.bias-dot.bull{background:var(--green)}
+.bias-dot.bear{background:var(--red)}
+.cot-row .action{font-size:12px;font-family:'Space Mono',monospace}
+.action.bull{color:var(--green)}
+.action.bear{color:var(--red)}
+.cot-formula{padding:20px;border-top:0.5px solid rgba(255,255,255,0.05);font-size:12px;color:var(--text-muted);line-height:1.8}
+.cot-formula code{font-family:'Space Mono',monospace;color:var(--gold-light);background:rgba(201,168,76,0.08);padding:2px 8px;border-radius:4px}
+
+/* MODELS */
+.models-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.model-card{border-radius:16px;padding:28px 22px;position:relative;overflow:hidden}
+.model-card.m1{background:linear-gradient(145deg,#0d2339,#091c2e);border:1px solid rgba(26,166,176,0.4)}
+.model-card.m2{background:linear-gradient(145deg,#1a1a0a,#12120a);border:1px solid rgba(232,160,32,0.4)}
+.model-card.m3{background:linear-gradient(145deg,#0d1e2a,#09161f);border:1px solid rgba(31,173,111,0.4)}
+.model-num{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:3px;margin-bottom:16px;opacity:0.7;text-transform:uppercase}
+.m1 .model-num{color:var(--teal)}
+.m2 .model-num{color:var(--amber)}
+.m3 .model-num{color:var(--green)}
+.model-name{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;margin-bottom:6px;color:var(--text-bright)}
+.model-tagline{font-size:11px;color:var(--text-muted);margin-bottom:20px;letter-spacing:0.5px}
+.model-pips{font-family:'Playfair Display',serif;font-size:36px;font-weight:900;margin-bottom:4px}
+.m1 .model-pips{color:var(--teal)}
+.m2 .model-pips{color:var(--amber)}
+.m3 .model-pips{color:var(--green)}
+.pips-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);margin-bottom:20px}
+.model-specs{display:flex;flex-direction:column;gap:10px}
+.spec-row{display:flex;justify-content:space-between;align-items:flex-start;border-top:0.5px solid rgba(255,255,255,0.06);padding-top:10px;font-size:12px}
+.spec-key{color:var(--text-muted)}
+.spec-val{color:var(--text-bright);font-weight:500;text-align:right;max-width:55%}
+
+/* INFINETT FRAMEWORK */
+.infinett-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.inf-step{background:var(--navy-mid);border:0.5px solid rgba(201,168,76,0.15);border-radius:12px;padding:20px 16px;text-align:center;position:relative;overflow:hidden;transition:transform 0.2s}
+.inf-step:hover{transform:translateY(-3px)}
+.inf-letter{font-family:'Playfair Display',serif;font-size:40px;font-weight:900;color:var(--gold);line-height:1;margin-bottom:8px}
+.inf-word{font-size:13px;font-weight:600;color:var(--text-bright);margin-bottom:6px}
+.inf-desc{font-size:11px;color:var(--text-muted);line-height:1.6}
+.inf-num{position:absolute;top:10px;right:12px;font-family:'Space Mono',monospace;font-size:9px;color:rgba(201,168,76,0.3);letter-spacing:1px}
+
+/* INDICATORS */
+.indicator-list{display:flex;flex-direction:column;gap:12px}
+.ind-row{background:var(--navy-mid);border:0.5px solid rgba(255,255,255,0.06);border-radius:12px;padding:18px 22px;display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:start}
+.ind-rank{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:var(--gold);min-width:32px}
+.ind-name{font-size:14px;font-weight:600;color:var(--text-bright);margin-bottom:4px}
+.ind-desc{font-size:12px;color:var(--text-muted);line-height:1.6}
+.ind-badge{font-size:10px;font-family:'Space Mono',monospace;letter-spacing:1px;padding:4px 10px;border-radius:20px;white-space:nowrap}
+.ind-badge.core{background:rgba(31,173,111,0.15);color:#5EDA9E;border:0.5px solid rgba(31,173,111,0.3)}
+.ind-badge.confirm{background:rgba(201,168,76,0.12);color:var(--gold-light);border:0.5px solid rgba(201,168,76,0.25)}
+.ind-badge.filter{background:rgba(26,166,176,0.12);color:#5DD8E0;border:0.5px solid rgba(26,166,176,0.3)}
+.ind-badge.avoid{background:rgba(217,64,64,0.12);color:#EF8080;border:0.5px solid rgba(217,64,64,0.3)}
+
+/* RISK ENGINE */
+.risk-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.risk-card{background:var(--navy-mid);border:0.5px solid rgba(255,255,255,0.07);border-radius:12px;padding:24px}
+.risk-title{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-family:'Space Mono',monospace;margin-bottom:16px}
+.risk-formula{font-family:'Space Mono',monospace;font-size:13px;color:var(--text-bright);background:rgba(0,0,0,0.3);border:0.5px solid rgba(201,168,76,0.2);border-radius:8px;padding:12px 16px;line-height:1.8;margin-bottom:12px}
+.risk-note{font-size:12px;color:var(--text-muted);line-height:1.7}
+.risk-steps{display:flex;flex-direction:column;gap:10px}
+.risk-step{display:flex;gap:12px;align-items:flex-start}
+.step-pct{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--gold);min-width:52px;line-height:1.2}
+.step-info{font-size:12px;color:var(--text-muted);line-height:1.6}
+.step-info strong{color:var(--text-bright);font-weight:500;display:block}
+
+/* KILL ZONE */
+.kz-row{display:flex;flex-direction:column;gap:10px}
+.kz-item{display:grid;grid-template-columns:140px 1fr auto;gap:16px;align-items:center;background:var(--navy-mid);border-radius:10px;padding:14px 20px;border:0.5px solid rgba(255,255,255,0.06)}
+.kz-name{font-size:13px;font-weight:600;color:var(--text-bright)}
+.kz-time{font-family:'Space Mono',monospace;font-size:12px;color:var(--text-muted)}
+.kz-bar-wrap{height:8px;background:rgba(255,255,255,0.06);border-radius:4px;width:100%;position:relative}
+.kz-bar{height:100%;border-radius:4px;position:absolute}
+.kz-priority{font-size:10px;letter-spacing:1px;padding:3px 10px;border-radius:20px;font-family:'Space Mono',monospace}
+.pri-high{background:rgba(31,173,111,0.15);color:#5EDA9E;border:0.5px solid rgba(31,173,111,0.3)}
+.pri-med{background:rgba(232,160,32,0.1);color:#EAB84A;border:0.5px solid rgba(232,160,32,0.2)}
+.pri-low{background:rgba(255,255,255,0.05);color:var(--text-muted);border:0.5px solid rgba(255,255,255,0.1)}
+
+/* ONE AND DONE / RULES */
+.rules-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.rule-card{border-radius:12px;padding:20px;text-align:center}
+.rule-card.danger{background:rgba(217,64,64,0.08);border:0.5px solid rgba(217,64,64,0.25)}
+.rule-card.safe{background:rgba(31,173,111,0.08);border:0.5px solid rgba(31,173,111,0.25)}
+.rule-card.info{background:rgba(26,166,176,0.08);border:0.5px solid rgba(26,166,176,0.25)}
+.rule-icon{font-size:24px;margin-bottom:10px}
+.rule-title{font-size:13px;font-weight:600;margin-bottom:6px}
+.danger .rule-title{color:#EF8080}
+.safe .rule-title{color:#5EDA9E}
+.info .rule-title{color:#5DD8E0}
+.rule-body{font-size:11px;color:var(--text-muted);line-height:1.7}
+
+/* FOOTER */
+.footer{text-align:center;padding:48px 40px 20px;font-size:11px;color:var(--text-muted);font-family:'Space Mono',monospace;letter-spacing:2px;border-top:1px solid rgba(201,168,76,0.12);margin-top:48px}
+.footer span{color:var(--gold)}
+
+@media(max-width:600px){
+.phil-grid,.models-grid,.infinett-grid,.ipda-row,.risk-grid,.rules-grid{grid-template-columns:1fr}
+.hero-strip{grid-template-columns:1fr 1fr}
+.kz-item{grid-template-columns:1fr 1fr;grid-template-rows:auto auto}
+}
+</style>
+
+<div class="page">
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">2026 Institutional Framework</div>
+  <div class="hero-title">InfineT<span>T</span></div>
+  <div class="hero-sub">Trading Strategy & Market Analysis Report</div>
+  <div class="hero-badges">
+    <span class="badge">ICT Methodology</span>
+    <span class="badge">IPDA Driven</span>
+    <span class="badge">COT Aligned</span>
+    <span class="badge">AI Powered</span>
+  </div>
+  <div class="hero-strip">
+    <div class="hero-stat"><span class="val">3</span><span class="lbl">Trade Models</span></div>
+    <div class="hero-stat"><span class="val">8</span><span class="lbl">Framework Steps</span></div>
+    <div class="hero-stat"><span class="val">300+</span><span class="lbl">Max Pips/Trade</span></div>
+    <div class="hero-stat"><span class="val">3:1</span><span class="lbl">Min R:R Ratio</span></div>
+  </div>
+</div>
+
+<!-- PHILOSOPHY -->
+<div class="section">
+  <div class="section-label">Core Philosophy</div>
+  <div class="section-title">Think like the <em>algorithm</em>, not the crowd</div>
+  <div class="phil-grid">
+    <div class="phil-card">
+      <div class="phil-icon">🎯</div>
+      <div class="phil-title">Predatory Mindset</div>
+      <div class="phil-body">Price is delivered by the <strong>Interbank Price Delivery Algorithm (IPDA)</strong> — not random supply and demand. The algorithm hunts counterparty liquidity, rebalances inefficiencies, and creates predictable delivery cycles. Your edge is understanding that cycle.</div>
+    </div>
+    <div class="phil-card">
+      <div class="phil-icon">🚫</div>
+      <div class="phil-title">Reject Retail Noise</div>
+      <div class="phil-body">Abandon RSI, Fibonacci extensions, and candlestick patterns like Dojis and Hanging Man. These are <strong>retail distractions</strong>. Institutional traders use BISI/SIBI inefficiencies, liquidity pool mapping, and COT commercial positioning as their primary lens.</div>
+    </div>
+    <div class="phil-card">
+      <div class="phil-icon">📊</div>
+      <div class="phil-title">BISI & SIBI Inefficiencies</div>
+      <div class="phil-body"><strong>BISI</strong> (Buyside Imbalance / Sellside Inefficiency): FVGs where only buyside delivery was offered. The algorithm returns to offer sellside. <strong>SIBI</strong> (reverse): sellside FVGs the algorithm will rebalance with buyside delivery.</div>
+    </div>
+    <div class="phil-card">
+      <div class="phil-icon">💡</div>
+      <div class="phil-title">Data Range Over Charts</div>
+      <div class="phil-body">Professionals analyze <strong>dealing ranges</strong>, not static charts. Exclude Sundays to preserve the integrity of algorithmic cycles. Every trading decision is anchored to the current 20, 40, or 60-day institutional data window.</div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- IPDA LOOKBACK -->
+<div class="section">
+  <div class="section-label">IPDA Look-Back Ranges</div>
+  <div class="section-title">The three <em>institutional windows</em></div>
+  <div class="ipda-row">
+    <div class="ipda-card d20">
+      <div class="ipda-days">20</div>
+      <div class="ipda-unit">Day Range</div>
+      <div class="ipda-name">Immediate Draw</div>
+      <div class="ipda-desc">Primary look-back. Identifies current draw on liquidity and active Premium/Discount arrays. Use first.</div>
+    </div>
+    <div class="ipda-card d40">
+      <div class="ipda-days">40</div>
+      <div class="ipda-unit">Day Range</div>
+      <div class="ipda-name">Historical Reference</div>
+      <div class="ipda-desc">Engage when the 20-day range is in consolidation or has been fully rebalanced. Historical OB/FVG anchors.</div>
+    </div>
+    <div class="ipda-card d60">
+      <div class="ipda-days">60</div>
+      <div class="ipda-unit">Day Range</div>
+      <div class="ipda-name">Macro Rebalancing</div>
+      <div class="ipda-desc">Maximum institutional look-back. Major liquidity pools and significant monthly/quarterly rebalancing targets.</div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- COT BIAS ENGINE -->
+<div class="section">
+  <div class="section-label">The Primary Indicator</div>
+  <div class="section-title">ICT COT <em>Hedging Program</em></div>
+  <div class="cot-block">
+    <div class="cot-header">
+      <span>Commercial position</span>
+      <span>Market bias</span>
+      <span>Strategic action</span>
+    </div>
+    <div class="cot-row">
+      <div class="pos">Above proprietary midpoint</div>
+      <div class="bias"><div class="bias-dot bull"></div><span style="color:var(--green);font-weight:500;font-size:13px">Bullish</span></div>
+      <div class="action bull">Seek BISI / Discount Arrays ↑</div>
+    </div>
+    <div class="cot-row">
+      <div class="pos">Below proprietary midpoint</div>
+      <div class="bias"><div class="bias-dot bear"></div><span style="color:var(--red);font-weight:500;font-size:13px">Bearish</span></div>
+      <div class="action bear">Seek SIBI / Premium Arrays ↓</div>
+    </div>
+    <div class="cot-row">
+      <div class="pos">At equilibrium / midpoint</div>
+      <div class="bias"><div class="bias-dot" style="background:var(--text-muted)"></div><span style="color:var(--text-muted);font-size:13px">Neutral</span></div>
+      <div class="action" style="color:var(--text-muted)">Stand aside — no bias</div>
+    </div>
+    <div class="cot-formula">
+      <strong style="color:var(--text-bright)">Proprietary Zero Line Formula:</strong><br>
+      Step 1 — Identify <code>12-month high</code> and <code>12-month low</code> of Commercial net positions<br>
+      Step 2 — Calculate <code>midpoint = (high + low) / 2</code><br>
+      Step 3 — This midpoint becomes your <code>new zero bias anchor</code><br>
+      <span style="color:rgba(255,255,255,0.3)">Note: Ignore large speculators entirely. Focus only on Commercial hedging extremes.</span>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- THE 3 MODELS -->
+<div class="section">
+  <div class="section-label">Execution Models</div>
+  <div class="section-title">Choose your <em>trading profile</em></div>
+  <div class="models-grid">
+    <div class="model-card m1">
+      <div class="model-num">Model 01</div>
+      <div class="model-name">Intraday Scalper</div>
+      <div class="model-tagline">The working man's profile</div>
+      <div class="model-pips">15–20</div>
+      <div class="pips-label">Pips target</div>
+      <div class="model-specs">
+        <div class="spec-row"><span class="spec-key">Kill Zone</span><span class="spec-val">NY Open 7–10 AM EST</span></div>
+        <div class="spec-row"><span class="spec-key">Days</span><span class="spec-val">Mon–Wed (primary), Thu</span></div>
+        <div class="spec-row"><span class="spec-key">Chart</span><span class="spec-val">5-minute / OTE 62%</span></div>
+        <div class="spec-row"><span class="spec-key">Hold</span><span class="spec-val">1–3 hours</span></div>
+        <div class="spec-row"><span class="spec-key">Frequency</span><span class="spec-val">2–3× per week</span></div>
+        <div class="spec-row"><span class="spec-key">Re-entry</span><span class="spec-val" style="color:var(--red)">One and done ✗</span></div>
+      </div>
+    </div>
+    <div class="model-card m2">
+      <div class="model-num">Model 02</div>
+      <div class="model-name">Short-Term Trader</div>
+      <div class="model-tagline">Weekly range expansion</div>
+      <div class="model-pips">50–100</div>
+      <div class="pips-label">Pips target</div>
+      <div class="model-specs">
+        <div class="spec-row"><span class="spec-key">Kill Zone</span><span class="spec-val">London + NY Open</span></div>
+        <div class="spec-row"><span class="spec-key">Days</span><span class="spec-val">Tue–Thu entries only</span></div>
+        <div class="spec-row"><span class="spec-key">Chart</span><span class="spec-val">15-min / 1-hour</span></div>
+        <div class="spec-row"><span class="spec-key">Hold</span><span class="spec-val">1–3 days</span></div>
+        <div class="spec-row"><span class="spec-key">Anchor</span><span class="spec-val">4:00 AM EST open price</span></div>
+        <div class="spec-row"><span class="spec-key">Re-entry</span><span class="spec-val" style="color:var(--red)">One and done ✗</span></div>
+      </div>
+    </div>
+    <div class="model-card m3">
+      <div class="model-num">Model 03</div>
+      <div class="model-name">Swing Strategist</div>
+      <div class="model-tagline">Monthly candle expansion</div>
+      <div class="model-pips">100–300+</div>
+      <div class="pips-label">Pips target</div>
+      <div class="model-specs">
+        <div class="spec-row"><span class="spec-key">Kill Zone</span><span class="spec-val">London + NY (any)</span></div>
+        <div class="spec-row"><span class="spec-key">Days</span><span class="spec-val">Any day of week</span></div>
+        <div class="spec-row"><span class="spec-key">Chart</span><span class="spec-val">4-hour / Daily OTE</span></div>
+        <div class="spec-row"><span class="spec-key">Hold</span><span class="spec-val">1–3 weeks</span></div>
+        <div class="spec-row"><span class="spec-key">Leader</span><span class="spec-val">Leave partial position</span></div>
+        <div class="spec-row"><span class="spec-key">Re-entry</span><span class="spec-val" style="color:var(--green)">Permitted — plan stuttering ✓</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- INFINETT FRAMEWORK -->
+<div class="section">
+  <div class="section-label">The I.N.F.I.N.E.T.T Framework</div>
+  <div class="section-title">Your <em>8-step</em> repeatable process</div>
+  <div class="infinett-grid">
+    <div class="inf-step"><div class="inf-num">01</div><div class="inf-letter">I</div><div class="inf-word">Identify</div><div class="inf-desc">Determine the macro trend direction using COT bias and monthly narrative</div></div>
+    <div class="inf-step"><div class="inf-num">02</div><div class="inf-letter">N</div><div class="inf-word">Notice</div><div class="inf-desc">Map liquidity pools — buy-side highs and sell-side lows within the IPDA range</div></div>
+    <div class="inf-step"><div class="inf-num">03</div><div class="inf-letter">F</div><div class="inf-word">Find</div><div class="inf-desc">Locate displacement moves — aggressive one-directional candles confirming institutional intent</div></div>
+    <div class="inf-step"><div class="inf-num">04</div><div class="inf-letter">I</div><div class="inf-word">Imbalance</div><div class="inf-desc">Mark Fair Value Gaps (FVG / BISI / SIBI) created by displacement as your entry zones</div></div>
+    <div class="inf-step"><div class="inf-num">05</div><div class="inf-letter">N</div><div class="inf-word">Navigate</div><div class="inf-desc">Drop to execution timeframe. Confirm BOS/MSS and structure alignment before entry</div></div>
+    <div class="inf-step"><div class="inf-num">06</div><div class="inf-letter">E</div><div class="inf-word">Execute</div><div class="inf-desc">Enter at OTE (62% retracement) with defined stop loss below/above the FVG or OB</div></div>
+    <div class="inf-step"><div class="inf-num">07</div><div class="inf-letter">T</div><div class="inf-word">Target</div><div class="inf-desc">Set profit targets at opposing liquidity — old highs, lows, or HTF FVG objectives</div></div>
+    <div class="inf-step"><div class="inf-num">08</div><div class="inf-letter">T</div><div class="inf-word">Track</div><div class="inf-desc">Journal every trade. AI feedback loop. Measure confluence scores and refine over time</div></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- KILL ZONES -->
+<div class="section">
+  <div class="section-label">Session Kill Zones</div>
+  <div class="section-title">When the algorithm <em>moves markets</em></div>
+  <div class="kz-row">
+    <div class="kz-item">
+      <div><div class="kz-name">Asian Range</div><div class="kz-time">6–8 PM EST</div></div>
+      <div><div class="kz-bar-wrap"><div class="kz-bar" style="width:30%;background:rgba(168,160,144,0.4);left:0"></div></div></div>
+      <div class="kz-priority pri-low">Reference</div>
+    </div>
+    <div class="kz-item">
+      <div><div class="kz-name">London Open</div><div class="kz-time">2–5 AM EST</div></div>
+      <div><div class="kz-bar-wrap"><div class="kz-bar" style="width:60%;background:rgba(232,160,32,0.6);left:0"></div></div></div>
+      <div class="kz-priority pri-med">High</div>
+    </div>
+    <div class="kz-item">
+      <div><div class="kz-name">NY Open</div><div class="kz-time">7–10 AM EST</div></div>
+      <div><div class="kz-bar-wrap"><div class="kz-bar" style="width:95%;background:rgba(31,173,111,0.7);left:0"></div></div></div>
+      <div class="kz-priority pri-high">Primary</div>
+    </div>
+    <div class="kz-item">
+      <div><div class="kz-name">NY PM Session</div><div class="kz-time">1:30–3 PM EST</div></div>
+      <div><div class="kz-bar-wrap"><div class="kz-bar" style="width:45%;background:rgba(26,166,176,0.5);left:0"></div></div></div>
+      <div class="kz-priority pri-med">Secondary</div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- BEST INDICATORS 2026 -->
+<div class="section">
+  <div class="section-label">2026 Indicator Framework</div>
+  <div class="section-title">Best tools for the <em>institutional edge</em></div>
+  <div class="indicator-list">
+    <div class="ind-row">
+      <div class="ind-rank">01</div>
+      <div><div class="ind-name">ICT COT Commercial Net Positions (12-Month Custom Zero Line)</div><div class="ind-desc">The macro filter above all else. Plot commercial net positions with your proprietary midpoint as the bias anchor. Above midpoint = bullish bias for discounts. Below = bearish for premiums. No trade occurs without COT alignment.</div></div>
+      <div><span class="ind-badge core">Core</span></div>
+    </div>
+    <div class="ind-row">
+      <div class="ind-rank">02</div>
+      <div><div class="ind-name">IPDA 20/40/60 Day Range Highlighter</div><div class="ind-desc">Custom Pine Script that auto-draws the 20, 40, and 60-day dealing ranges (excluding Sundays) and marks the high/low of each. The current range determines your premium/discount grid. The highest-probability trades occur at range extremes.</div></div>
+      <div><span class="ind-badge core">Core</span></div>
+    </div>
+    <div class="ind-row">
+      <div class="ind-rank">03</div>
+      <div><div class="ind-name">Fair Value Gap (FVG) Auto-Detector — BISI/SIBI Labeled</div><div class="ind-desc">Automatically identifies and labels Fair Value Gaps on your execution timeframe. The best version distinguishes BISI from SIBI and color-codes by direction. Entry zones are FVGs created after a displacement move within the draw on liquidity.</div></div>
+      <div><span class="ind-badge core">Core</span></div>
+    </div>
+    <div class="ind-row">
+      <div class="ind-rank">04</div>
+      <div><div class="ind-name">Standard Deviation (SD) Levels — Asian Range / CBDR / Flout</div><div class="ind-desc">Plot +/- 1, 2, and 3 standard deviations from the 4:00 AM EST opening price. Models #2 and #3 require entry convergence within +/- 3 SD. Trades beyond 3 SD are statistically extended and low probability in 2026 conditions.</div></div>
+      <div><span class="ind-badge confirm">Confirm</span></div>
+    </div>
+    <div class="ind-row">
+      <div class="ind-rank">05</div>
+      <div><div class="ind-name">Market Structure Shift (MSS) / Break of Structure (BOS) Detector</div><div class="ind-desc">Automatically marks BOS and MSS on the execution chart. An MSS (internal structure break with displacement) is the highest-quality entry trigger. A BOS alone confirms trend continuation but may not be an entry signal itself.</div></div>
+      <div><span class="ind-badge confirm">Confirm</span></div>
+    </div>
+    <div class="ind-row">
+      <div class="ind-rank">06</div>
+      <div><div class="ind-name">OTE Fibonacci (50/62/79%) — Retracement Entry Zones</div><div class="ind-desc">Not the standard Fibonacci tool — anchor ONLY from the displacement move's start to its end. The 62% retracement is the Optimal Trade Entry. Combine with an FVG or OB at the same level for maximum confluence. Buffer: +/- 5 pips for Model #1.</div></div>
+      <div><span class="ind-badge confirm">Confirm</span></div>
+    </div>
+    <div class="ind-row">
+      <div class="ind-rank">07</div>
+      <div><div class="ind-name">AI-Powered Confluence Checker (InfinetT System)</div><div class="ind-desc">The 2026 edge: your custom AI assistant scores each setup against 7 confluence factors in real-time. Minimum score of 5/7 required before sizing up. Eliminates emotional override and builds a data-driven feedback loop over time.</div></div>
+      <div><span class="ind-badge filter">AI Tool</span></div>
+    </div>
+    <div class="ind-row">
+      <div class="ind-rank">✗</div>
+      <div><div class="ind-name">Avoid: RSI, MACD, Bollinger Bands, ATR stops, Stochastic, Fibonacci extensions</div><div class="ind-desc">These are retail constructs that do not reflect institutional order flow. They produce false signals in kill zones, encourage premature exits, and create noise in high-volatility injection periods. Remove from all charts permanently.</div></div>
+      <div><span class="ind-badge avoid">Avoid</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- RISK ENGINE -->
+<div class="section">
+  <div class="section-label">Risk & Capital Preservation</div>
+  <div class="section-title">The <em>mathematical edge</em> that survives drawdowns</div>
+  <div class="risk-grid">
+    <div class="risk-card">
+      <div class="risk-title">Position sizing formula</div>
+      <div class="risk-formula">
+        Size = (Equity × R%) ÷ SL in Pips<br>
+        <span style="color:var(--text-muted)">Micro: $0.10/pip</span><br>
+        <span style="color:var(--text-muted)">Mini: $1.00/pip</span><br>
+        <span style="color:var(--text-muted)">Standard: $10.00/pip</span>
+      </div>
+      <div class="risk-note">Always <strong style="color:var(--text-bright)">round down</strong> on lot size. Never exceed your R% parameters. This is non-negotiable.</div>
+    </div>
+    <div class="risk-card">
+      <div class="risk-title">50% Reduction Protocol</div>
+      <div class="risk-steps">
+        <div class="risk-step"><div class="step-pct">Post-loss</div><div class="step-info"><strong>Reduce R% by 50% immediately</strong>Prevents King Kong Effect — overconfidence spiral after wins becoming revenge after losses.</div></div>
+        <div class="risk-step"><div class="step-pct">5 wins</div><div class="step-info"><strong>Reduce R% by 50% after 5 consecutive wins</strong>Protect the equity curve against the statistical inevitability of the next loss.</div></div>
+        <div class="risk-step"><div class="step-pct">Recovery</div><div class="step-info"><strong>Recoup 50% of prior loss before returning to max risk</strong>Staged recovery preserves capital during drawdown sequences.</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- 25/50/75 RULE -->
+<div class="section">
+  <div class="section-label">Trade Management</div>
+  <div class="section-title">The <em>25 / 50 / 75</em> stop advancement rule</div>
+  <div class="rules-grid">
+    <div class="rule-card info">
+      <div class="rule-icon">📍</div>
+      <div class="rule-title">At 25% profit</div>
+      <div class="rule-body">Reduce initial stop loss risk by 25%. You are no longer at full risk. Lock in partial safety without disturbing the trade's room to breathe.</div>
+    </div>
+    <div class="rule-card info">
+      <div class="rule-icon">🔒</div>
+      <div class="rule-title">At 50% profit</div>
+      <div class="rule-body">Reduce stop loss risk by 50% of the original. The trade is now working strongly in your favor. Protect roughly half your potential gain on a reversal.</div>
+    </div>
+    <div class="rule-card safe">
+      <div class="rule-icon">✅</div>
+      <div class="rule-title">At 75% profit</div>
+      <div class="rule-body">Move stop to break-even plus transaction costs. The trade is essentially risk-free. Allow Model #3 to leave a "Leader" position for monthly range extensions.</div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ONE AND DONE + RULES -->
+<div class="section">
+  <div class="section-label">Execution Discipline</div>
+  <div class="section-title">The rules that <em>protect mental capital</em></div>
+  <div class="rules-grid">
+    <div class="rule-card danger">
+      <div class="rule-icon">⛔</div>
+      <div class="rule-title">One and done (Models 1 & 2)</div>
+      <div class="rule-body">If the trade stops out, your bias or timing was incorrect. Immediately close the session. No re-entries. No revenge. The algorithm told you something — listen.</div>
+    </div>
+    <div class="rule-card safe">
+      <div class="rule-icon">♻️</div>
+      <div class="rule-title">Re-entries allowed (Model 3)</div>
+      <div class="rule-body">Swing trades require planning for "stuttering." Multiple attempts are permitted if the institutional monthly narrative remains fully intact. Patience is the strategy.</div>
+    </div>
+    <div class="rule-card info">
+      <div class="rule-icon">🧠</div>
+      <div class="rule-title">Minimum 3:1 R:R — hard blocker</div>
+      <div class="rule-body">No setup enters the confluence checklist without a minimum 3:1 risk-to-reward ratio. If the target doesn't offer 3× the stop distance, the setup does not exist.</div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div style="margin-bottom:12px">
+    <span>InfinetT Trading</span> · 2026 Institutional Strategy Framework
+  </div>
+  <div>I.N.F.I.N.E.T.T · IPDA · COT · FVG · BOS/MSS · OTE · Kill Zones · AI Journal</div>
+</div>
+
+</div>
